@@ -1,10 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type JSX } from 'react';
 import {
   SiAutodesk,
-  SiCsharp,
-  SiCss3,
   SiDart,
   SiFlutter,
   SiGit,
@@ -20,7 +18,8 @@ import {
   SiUnrealengine,
   SiVercel,
 } from 'react-icons/si';
-import { FaCode, FaJsSquare } from 'react-icons/fa';
+import { FaCode, FaCss3Alt, FaJsSquare } from 'react-icons/fa';
+import { TbBrandCSharp } from 'react-icons/tb';
 
 import SkillCard, {
   type CategoryName,
@@ -50,7 +49,7 @@ const allCategories: Category[] = [
         icon: (
           <div className="flex justify-center space-x-2">
             <SiHtml5 className="h-8 w-8 text-orange-500" />
-            <SiCss3 className="h-8 w-8 text-blue-500" />
+            <FaCss3Alt className="h-8 w-8 text-blue-500" />
           </div>
         ),
         description: 'Markup & Styling',
@@ -82,7 +81,7 @@ const allCategories: Category[] = [
       },
       {
         name: 'C#',
-        icon: <SiCsharp className="h-8 w-8 text-green-600" />,
+        icon: <TbBrandCSharp className="h-8 w-8 text-green-600" />,
         description: 'Game Development',
         level: 1,
       },
@@ -229,7 +228,7 @@ export default function Skills({ lang = 'en' }: SkillsProps): JSX.Element {
                 key={categoryName}
                 onClick={() => setActiveCategory(categoryName)}
                 className={`rounded-full border px-5 py-2 text-sm font-semibold transition-all duration-200 ${isActive
-                  ? 'border-yellow-500 bg-yellow-400/80 text-black shadow-sm dark:bg-yellow-400 dark:text-black'
+                  ? 'border-yellow-500 bg-yellow-400/80 text-black shadow-xs dark:bg-yellow-400 dark:text-black'
                   : 'border-yellow-500/30 bg-transparent text-black hover:-translate-y-0.5 hover:border-yellow-500 hover:bg-white/60 dark:border-yellow-500/30 dark:bg-transparent dark:text-yellow-100 dark:hover:bg-yellow-500/10'
                   }`}
                 type="button"

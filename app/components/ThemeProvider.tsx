@@ -46,6 +46,8 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
         const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
         const shouldUseDark = storedPreference ? storedPreference === "dark" : prefersDark;
 
+        // Read the browser preference after hydration to match the server's first render.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setIsDarkMode(shouldUseDark);
         applyThemeClass(shouldUseDark);
 

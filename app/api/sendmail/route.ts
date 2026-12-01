@@ -1,4 +1,4 @@
-import nodemailer from "nodemailer";
+import nodemailer, { type SendMailOptions } from "nodemailer";
 import { isIP } from "node:net";
 import { NextResponse } from "next/server";
 
@@ -513,7 +513,7 @@ export async function POST(request: Request) {
                 "お問い合わせ内容:",
                 validation.data.content,
             ].join("\n"),
-        } satisfies nodemailer.SendMailOptions;
+        } satisfies SendMailOptions;
 
         let transporter = createTransporter();
 

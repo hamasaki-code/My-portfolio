@@ -206,7 +206,7 @@ export default function Header() {
                     {label}
                   </span>
                   <span
-                    className={`absolute left-0 -bottom-1 h-0.5 bg-gradient-to-r from-yellow-400 to-black transition-all duration-500 ${activeSection === id ? "w-full" : "w-0"
+                    className={`absolute left-0 -bottom-1 h-0.5 bg-linear-to-r/srgb from-yellow-400 to-black transition-all duration-500 ${activeSection === id ? "w-full" : "w-0"
                       } group-hover:w-full`}
                   ></span>
                 </Link>

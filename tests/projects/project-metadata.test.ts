@@ -35,9 +35,11 @@ describe("project detail metadata", () => {
     expect(metadata.title).toBe(project?.title);
     expect(metadata.description).toBe(project?.description[0]);
     expect(metadata.alternates?.canonical).toBe(`${SITE_URL}/projects/portfolio`);
-    expect(metadata.openGraph?.type).toBe("article");
-    expect(metadata.openGraph?.url).toBe(`${SITE_URL}/projects/portfolio`);
-    expect(metadata.twitter?.card).toBe("summary_large_image");
+    expect(metadata.openGraph).toMatchObject({
+      type: "article",
+      url: `${SITE_URL}/projects/portfolio`,
+    });
+    expect(metadata.twitter).toMatchObject({ card: "summary_large_image" });
   });
 
   it("falls back to the portfolio image for SVG project OGP images", () => {

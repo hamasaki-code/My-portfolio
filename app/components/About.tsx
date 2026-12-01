@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { FaGithub, FaXTwitter, FaLinkedin } from "react-icons/fa6";
 import { SiWantedly } from "react-icons/si";
 import { FiMapPin } from "react-icons/fi";
@@ -7,7 +8,7 @@ export default function About(): JSX.Element {
   return (
     <section id="about" className="relative scroll-mt-28 py-20">
       <div className="pointer-events-none absolute inset-x-0 top-14 flex justify-center">
-        <span className="h-px w-11/12 max-w-4xl bg-gradient-to-r from-transparent via-yellow-500/20 to-transparent" />
+        <span className="h-px w-11/12 max-w-4xl bg-linear-to-r/srgb from-transparent via-yellow-500/20 to-transparent" />
       </div>
       <div className="pointer-events-none absolute -top-40 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-yellow-300/12 blur-3xl dark:bg-yellow-500/10" />
       <div className="pointer-events-none absolute bottom-0 right-0 h-60 w-60 rounded-full bg-yellow-200/10 blur-3xl dark:bg-yellow-500/10" />
@@ -35,7 +36,7 @@ export default function About(): JSX.Element {
                 height={200}
                 className="relative rounded-full border-4 border-yellow-200 object-cover shadow-[0_18px_45px_-28px_rgba(0,0,0,0.4)] dark:border-yellow-400"
                 sizes="200px"
-                priority
+                preload
               />
             </div>
             <div className="space-y-1">

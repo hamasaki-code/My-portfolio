@@ -1,6 +1,6 @@
 # My Portfolio
 
-Taishi Hamasaki のポートフォリオサイトです。Next.js 14 と Tailwind CSS をベースに、プロジェクトやスキル、経歴、コンタクト手段をまとめた自己紹介用のウェブサイトを構築しています。
+Taishi Hamasaki のポートフォリオサイトです。Next.js 16 と Tailwind CSS をベースに、プロジェクトやスキル、経歴、コンタクト手段をまとめた自己紹介用のウェブサイトを構築しています。
 
 ---
 
@@ -55,14 +55,15 @@ Taishi Hamasaki のポートフォリオサイトです。Next.js 14 と Tailwin
 
 | 項目         | バージョン |
 | ------------ | ---------- |
-| Node.js      | 18.18 以上 |
-| Next.js      | 14.2.x     |
-| React        | 18.x       |
-| TypeScript   | 5.x        |
-| Tailwind CSS | 3.4.x      |
-| npm          | 10.x       |
+| Node.js      | 26.x LTS   |
+| Next.js      | 16.4.x     |
+| React        | 19.x       |
+| TypeScript   | 7.0.x      |
+| Tailwind CSS | 4.3.x      |
+| npm          | 12.x       |
 
 詳細な依存関係は `package.json` を参照してください。
+型チェックには TypeScript 7 を使い、ESLint には TypeScript 6 の互換 API を併用します。
 
 ---
 
@@ -73,8 +74,12 @@ Taishi Hamasaki のポートフォリオサイトです。Next.js 14 と Tailwin
 git clone https://github.com/hamasaki-code/My-portfolio.git
 cd My-portfolio
 
+# .nvmrc に記載の Node.js を使用する
+# nvm がある環境では nvm install で準備できる
+npm install --global npm@12.2.3
+
 # 依存関係をインストール
-npm install
+npm ci
 
 # 環境変数を設定
 cp .env.example .env.local  # ファイルがない場合は README の一覧を参考に新規作成してください
@@ -118,11 +123,15 @@ Gmail を利用する場合は 2 段階認証を有効にしたうえでアプ�
 # Vitest による API / metadata / smoke test
 npm test
 
+# Lint と型チェック
+npm run lint
+npm run typecheck
+
 # 本番ビルドの確認
 npm run build
 ```
 
-CI でも `npm install` 後に `npm test` を実行すれば、ローカルと同じテストを確認できます。
+CI でも `npm ci` 後に `npm test` を実行すれば、ローカルと同じテストを確認できます。
 
 ---
 
@@ -147,8 +156,8 @@ CI でも `npm install` 後に `npm test` を実行すれば、ローカルと�
 │   └── site.ts                       # サイト URL 定数
 ├── public/                           # 画像、favicon、sitemap、robots
 ├── tests/                            # Vitest のテスト
-├── vitest.config.ts                  # Vitest 設定
-├── tailwind.config.ts                # Tailwind CSS 設定
+├── vitest.config.mts                 # Vitest 設定
+├── tailwind.config.mts               # Tailwind CSS 設定
 ├── next.config.js                    # Next.js 設定
 └── package.json                      # 依存関係とスクリプト
 ```

@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { FiUser, FiMail, FiMessageSquare, FiSend, FiLoader, FiCheck, FiGithub } from "react-icons/fi";
-import { RiTwitterXLine, RiAccountCircleLine } from "react-icons/ri";
-import { SiWantedly, SiLinkedin } from "react-icons/si";
+import { RiTwitterXLine, RiAccountCircleLine, RiLinkedinFill } from "react-icons/ri";
+import { SiWantedly } from "react-icons/si";
 import Recaptcha, { type RecaptchaHandle } from "./Recaptcha";
 
 const DEFAULT_FORM = {
@@ -193,7 +193,7 @@ export default function ContactForm() {
                                     required
                                     aria-invalid={Boolean(fieldErrors.name)}
                                     aria-describedby={fieldErrors.name ? "name-error" : undefined}
-                                    className="w-full rounded-xl border border-yellow-500/30 bg-white/70 px-10 py-3 text-black placeholder-gray-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-1 focus:ring-offset-yellow-100 dark:border-yellow-500/30 dark:bg-white/10 dark:text-yellow-200 dark:placeholder-yellow-200 dark:focus:ring-yellow-400 dark:focus:ring-offset-0"
+                                    className="w-full rounded-xl border border-yellow-500/30 bg-white/70 px-10 py-3 text-black placeholder-gray-500 shadow-xs focus:outline-hidden focus:ring-2 focus:ring-yellow-400 focus:ring-offset-1 focus:ring-offset-yellow-100 dark:border-yellow-500/30 dark:bg-white/10 dark:text-yellow-200 dark:placeholder-yellow-200 dark:focus:ring-yellow-400 dark:focus:ring-offset-0"
                                 />
                             </div>
                             {fieldErrors.name && (
@@ -217,7 +217,7 @@ export default function ContactForm() {
                                     required
                                     aria-invalid={Boolean(fieldErrors.email)}
                                     aria-describedby={fieldErrors.email ? "email-error" : undefined}
-                                    className="w-full rounded-xl border border-yellow-500/30 bg-white/70 px-10 py-3 text-black placeholder-gray-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-1 focus:ring-offset-yellow-100 dark:border-yellow-500/30 dark:bg-white/10 dark:text-yellow-200 dark:placeholder-yellow-200 dark:focus:ring-yellow-400 dark:focus:ring-offset-0"
+                                    className="w-full rounded-xl border border-yellow-500/30 bg-white/70 px-10 py-3 text-black placeholder-gray-500 shadow-xs focus:outline-hidden focus:ring-2 focus:ring-yellow-400 focus:ring-offset-1 focus:ring-offset-yellow-100 dark:border-yellow-500/30 dark:bg-white/10 dark:text-yellow-200 dark:placeholder-yellow-200 dark:focus:ring-yellow-400 dark:focus:ring-offset-0"
                                 />
                             </div>
                             {fieldErrors.email && (
@@ -244,7 +244,7 @@ export default function ContactForm() {
                                 required
                                 aria-invalid={Boolean(fieldErrors.message)}
                                 aria-describedby={fieldErrors.message ? "message-error" : undefined}
-                                className="w-full rounded-xl border border-yellow-500/30 bg-white/70 px-10 py-3 text-black placeholder-gray-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-1 focus:ring-offset-yellow-100 dark:border-yellow-500/30 dark:bg-white/10 dark:text-yellow-200 dark:placeholder-yellow-200 dark:focus:ring-yellow-400 dark:focus:ring-offset-0"
+                                className="w-full rounded-xl border border-yellow-500/30 bg-white/70 px-10 py-3 text-black placeholder-gray-500 shadow-xs focus:outline-hidden focus:ring-2 focus:ring-yellow-400 focus:ring-offset-1 focus:ring-offset-yellow-100 dark:border-yellow-500/30 dark:bg-white/10 dark:text-yellow-200 dark:placeholder-yellow-200 dark:focus:ring-yellow-400 dark:focus:ring-offset-0"
                             />
                         </div>
                         {fieldErrors.message && (
@@ -271,7 +271,7 @@ export default function ContactForm() {
                     <button
                         type="submit"
                         disabled={isSubmitDisabled}
-                        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-500 py-3 font-bold text-black transition-transform duration-200 hover:scale-[1.01] hover:shadow-[0_18px_45px_-28px_rgba(250,204,21,0.6)] disabled:cursor-not-allowed disabled:opacity-60"
+                        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r/srgb from-yellow-400 via-yellow-300 to-yellow-500 py-3 font-bold text-black transition-transform duration-200 hover:scale-[1.01] hover:shadow-[0_18px_45px_-28px_rgba(250,204,21,0.6)] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         {status === "sending" && <FiLoader className="animate-spin" />}
                         {status === "idle" && <FiSend />}
@@ -329,7 +329,7 @@ export default function ContactForm() {
                             </a>
                         </li>
                         <li className="flex items-center gap-3 text-gray-700 transition-colors hover:text-black dark:text-yellow-200 dark:hover:text-yellow-50">
-                            <SiLinkedin />
+                            <RiLinkedinFill />
                             <a
                                 href="https://www.linkedin.com/in/taishi-hamasaki-628424350"
                                 target="_blank"

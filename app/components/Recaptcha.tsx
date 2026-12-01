@@ -217,7 +217,11 @@ const Recaptcha = forwardRef<RecaptchaHandle, RecaptchaProps>(
             }
 
             setState("loading")
-            ready ? ready(exec) : exec()
+            if (ready) {
+                ready(exec)
+            } else {
+                exec()
+            }
         }, [clearRenderTimeout, onChange, recaptchaBadge, recaptchaSize, resolvePending, siteKey])
 
         useEffect(() => {
