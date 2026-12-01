@@ -20,8 +20,7 @@ export default function About(): JSX.Element {
             About Me
           </h2>
           <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-gray-700 dark:text-gray-300">
-            大阪府出身のエンジニアです。大学で情報系を専攻し、企業ではFlutterを用いたモバイルアプリの保守開発を経験しました。
-            現在はRuby on Railsを用いたバックエンド開発にも携わりながら、個人開発ではNext.jsやRuby on Railsなどを用いて開発に取り組んでいます。
+            大阪府出身のWebアプリケーションエンジニアです。大学で情報系を専攻し、モバイルアプリの保守開発を経て、現在はバックエンド開発に携わっています。
           </p>
         </header>
 
@@ -54,11 +53,10 @@ export default function About(): JSX.Element {
               </span>
             </div>
             <p className="text-base leading-relaxed text-gray-700 dark:text-gray-200">
-              実務ではFlutterを用いた求人検索アプリの保守開発を担当し、機能検討・実装、UI改善、Crashlytics対応、バグ修正、リリース作業などを経験しました。
-              現在はバックエンドエンジニアとして、Ruby on Railsを用いたサービス開発に取り組んでいます。
+              個人開発では、Next.jsやRuby on Railsを使って技術ブログやタスク・習慣管理アプリを制作しています。
             </p>
             <p className="text-base leading-relaxed text-gray-700 dark:text-gray-200">
-              ユーザー体験を高める設計と実装を継続的に学び、実践することを大切にしています。
+              使う人が迷わず操作できる画面や、日々使い続けやすい機能を考えながら、設計と実装の両方を学んでいます。
             </p>
 
             <div>

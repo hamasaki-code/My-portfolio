@@ -24,6 +24,7 @@ type Project = {
   title: string;
   image: string | null;
   description: string[];
+  highlights?: string;
   tech: string[];
   skills: string[];
   links?: ProjectLinks;
@@ -190,7 +191,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               Project Highlights
             </h2>
             <p className="text-base leading-relaxed text-gray-700 dark:text-slate-200">
-              {project.description[0]}
+              {project.highlights ?? project.description[0]}
             </p>
           </div>
           <div className="space-y-4">
