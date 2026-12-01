@@ -21,17 +21,21 @@ describe("project detail page route", () => {
     );
   });
 
-  it("generates metadata for a known project slug", () => {
+  it("generates metadata for a known project slug", async () => {
     const project = projectList.find((item) => item.slug === "portfolio");
-    const metadata = generateMetadata({ params: { slug: "portfolio" } });
+    const metadata = await generateMetadata({
+      params: Promise.resolve({ slug: "portfolio" }),
+    });
 
     expect(project).toBeDefined();
     expect(metadata.title).toBe(project?.title);
     expect(metadata.alternates?.canonical).toBe(`${SITE_URL}/projects/portfolio`);
   });
 
-  it("returns a React element for a known project slug", () => {
-    const element = ProjectPage({ params: { slug: "portfolio" } });
+  it("returns a React element for a known project slug", async () => {
+    const element = await ProjectPage({
+      params: Promise.resolve({ slug: "portfolio" }),
+    });
 
     expect(element).toBeTruthy();
     expect(element.type).toBe("div");

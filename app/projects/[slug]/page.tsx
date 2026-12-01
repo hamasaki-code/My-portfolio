@@ -30,9 +30,9 @@ type Project = {
 };
 
 type ProjectPageProps = {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 };
 
 const projectList = projects as Project[];
@@ -41,8 +41,9 @@ export function generateStaticParams() {
   return projectList.map((project) => ({ slug: project.slug }));
 }
 
-export function generateMetadata({ params }: ProjectPageProps): Metadata {
-  const project = projectList.find((item) => item.slug === params.slug);
+export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projectList.find((item) => item.slug === slug);
 
   if (!project) {
     return {};
@@ -51,8 +52,9 @@ export function generateMetadata({ params }: ProjectPageProps): Metadata {
   return createProjectMetadata(project);
 }
 
-export default function ProjectPage({ params }: ProjectPageProps) {
-  const project = projectList.find((item) => item.slug === params.slug);
+export default async function ProjectPage({ params }: ProjectPageProps) {
+  const { slug } = await params;
+  const project = projectList.find((item) => item.slug === slug);
 
   if (!project) {
     notFound();
@@ -73,16 +75,16 @@ export default function ProjectPage({ params }: ProjectPageProps) {
         <div className="relative w-full max-w-full min-w-0 overflow-hidden rounded-[2.5rem] border border-yellow-500/30 bg-white p-10 shadow-[0_45px_90px_-45px_rgba(253,224,71,0.45)] transition-colors dark:bg-white">
           <div className="relative mx-auto flex h-full max-h-[420px] w-full min-w-0 items-center justify-center">
             <div className="flex flex-wrap items-center justify-center gap-6 text-yellow-700">
-              <span className="grid h-20 w-20 place-items-center rounded-full border border-yellow-400/40 bg-white shadow-sm">
+              <span className="grid h-20 w-20 place-items-center rounded-full border border-yellow-400/40 bg-white shadow-xs">
                 <MdSportsTennis className="h-11 w-11" aria-hidden />
               </span>
-              <span className="grid h-24 w-24 place-items-center rounded-full border border-yellow-400/40 bg-white shadow-sm">
+              <span className="grid h-24 w-24 place-items-center rounded-full border border-yellow-400/40 bg-white shadow-xs">
                 <GiTennisCourt className="h-12 w-12" aria-hidden />
               </span>
-              <span className="grid h-20 w-20 place-items-center rounded-full border border-yellow-400/40 bg-white shadow-sm">
+              <span className="grid h-20 w-20 place-items-center rounded-full border border-yellow-400/40 bg-white shadow-xs">
                 <GiCctvCamera className="h-11 w-11" aria-hidden />
               </span>
-              <span className="grid h-20 w-20 place-items-center rounded-full border border-yellow-400/40 bg-white shadow-sm">
+              <span className="grid h-20 w-20 place-items-center rounded-full border border-yellow-400/40 bg-white shadow-xs">
                 <BsBadgeVr className="h-11 w-11" aria-hidden />
               </span>
             </div>
@@ -105,7 +107,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
             height={imageHeight}
             sizes="(min-width: 1024px) 45vw, calc(100vw - 48px)"
             className={imageClassName}
-            priority
+            preload
           />
         </div>
       </div>
@@ -113,7 +115,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#fef9c3] via-white to-[#fefce8] text-gray-900 transition-colors duration-500 dark:from-black dark:via-[#0f0f0f] dark:to-[#050505] dark:text-white">
+    <div className="relative min-h-screen overflow-hidden bg-linear-to-br/srgb from-[#fef9c3] via-white to-[#fefce8] text-gray-900 transition-colors duration-500 dark:from-black dark:via-[#0f0f0f] dark:to-[#050505] dark:text-white">
       <JsonLd data={createProjectStructuredData(project)} />
       <Header />
       <div
@@ -165,8 +167,8 @@ export default function ProjectPage({ params }: ProjectPageProps) {
               <h1 className="text-4xl font-semibold leading-tight tracking-tight text-gray-900 sm:text-5xl dark:text-white">
                 {project.title}
               </h1>
-              <div className="h-1 w-28 rounded-full bg-gradient-to-r from-yellow-500 via-yellow-400 to-amber-300" />
-              <div className="max-w-full space-y-4 break-words text-base leading-relaxed text-gray-700 [overflow-wrap:anywhere] dark:text-slate-200">
+              <div className="h-1 w-28 rounded-full bg-linear-to-r/srgb from-yellow-500 via-yellow-400 to-amber-300" />
+              <div className="max-w-full space-y-4 wrap-break-word text-base leading-relaxed text-gray-700 [overflow-wrap:anywhere] dark:text-slate-200">
                 {project.description.map((description, index) => (
                   <p
                     className="max-w-full"
@@ -199,7 +201,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
               {stackAndSkills.map((item) => (
                 <li
                   key={`${project.slug}-stack-skill-${item}`}
-                  className="rounded-full border border-yellow-500/40 bg-white/80 px-4 py-2 text-sm font-semibold text-yellow-800 shadow-sm shadow-yellow-500/10 transition-colors dark:border-yellow-400/30 dark:bg-black/60 dark:text-yellow-100"
+                  className="rounded-full border border-yellow-500/40 bg-white/80 px-4 py-2 text-sm font-semibold text-yellow-800 shadow-xs shadow-yellow-500/10 transition-colors dark:border-yellow-400/30 dark:bg-black/60 dark:text-yellow-100"
                 >
                   {item}
                 </li>

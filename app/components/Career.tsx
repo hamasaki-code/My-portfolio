@@ -17,7 +17,7 @@ export default function Career() {
         </div>
 
         <div className="relative mt-12 pl-2">
-          <span className="pointer-events-none absolute left-6 top-0 h-full w-px bg-gradient-to-b from-yellow-500/50 via-yellow-500/20 to-transparent dark:from-yellow-500/50 dark:via-yellow-500/20" />
+          <span className="pointer-events-none absolute left-6 top-0 h-full w-px bg-linear-to-b/srgb from-yellow-500/50 via-yellow-500/20 to-transparent dark:from-yellow-500/50 dark:via-yellow-500/20" />
 
           <div className="space-y-12">
             <article className="relative pl-16">
@@ -92,7 +92,7 @@ export default function Career() {
             </article>
 
             <article className="relative pl-16">
-              <div className="absolute left-5 top-1.5 h-3 w-3 -translate-x-1/2 rounded-full bg-yellow-400 ring-[6px] ring-white/70 shadow-sm dark:ring-yellow-500/30" />
+              <div className="absolute left-5 top-1.5 h-3 w-3 -translate-x-1/2 rounded-full bg-yellow-400 ring-[6px] ring-white/70 shadow-xs dark:ring-yellow-500/30" />
               <time className="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-700 dark:text-yellow-300">
                 2023年6月 - 2024年3月
               </time>
@@ -108,7 +108,7 @@ export default function Career() {
             </article>
 
             <article className="relative pl-16">
-              <div className="absolute left-5 top-1.5 h-3 w-3 -translate-x-1/2 rounded-full bg-yellow-400 ring-[6px] ring-white/70 shadow-sm dark:ring-yellow-500/30" />
+              <div className="absolute left-5 top-1.5 h-3 w-3 -translate-x-1/2 rounded-full bg-yellow-400 ring-[6px] ring-white/70 shadow-xs dark:ring-yellow-500/30" />
               <time className="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-700 dark:text-yellow-300">
                 2021年4月 - 2023年11月
               </time>

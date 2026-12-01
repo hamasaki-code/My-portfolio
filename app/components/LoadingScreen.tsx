@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 const LoadingScreen = () => {
     return (
         <div className="relative flex h-screen w-full items-center justify-center overflow-hidden bg-zinc-100 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
-            <div className="absolute inset-0 bg-gradient-to-br from-white via-zinc-100 to-zinc-200 dark:from-zinc-950 dark:via-zinc-900 dark:to-black" />
+            <div className="absolute inset-0 bg-linear-to-br/srgb from-white via-zinc-100 to-zinc-200 dark:from-zinc-950 dark:via-zinc-900 dark:to-black" />
             <div className="absolute inset-0 opacity-70">
                 <div className="absolute inset-y-0 left-1/2 h-[140%] w-[140%] -translate-x-1/2 bg-[radial-gradient(circle,_rgba(250,204,21,0.18),_transparent_55%)] blur-3xl" />
                 <div className="absolute left-1/4 top-1/3 h-64 w-64 rounded-full bg-amber-300/20 blur-3xl" />
@@ -26,14 +26,14 @@ const LoadingScreen = () => {
             />
             <motion.div
                 aria-hidden
-                className="absolute h-[320px] w-[320px] rounded-full border border-amber-400/30 blur-sm"
+                className="absolute h-[320px] w-[320px] rounded-full border border-amber-400/30 blur-xs"
                 animate={{ rotate: -360 }}
                 transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
             />
 
             <div className="relative z-10 flex max-w-md flex-col items-center gap-6 text-center">
                 <motion.span
-                    className="inline-flex items-center gap-3 rounded-full border border-amber-400/30 bg-white/40 px-5 py-2 text-xs font-semibold uppercase tracking-[0.35em] text-amber-600 backdrop-blur-sm dark:border-amber-300/30 dark:bg-white/5 dark:text-amber-200"
+                    className="inline-flex items-center gap-3 rounded-full border border-amber-400/30 bg-white/40 px-5 py-2 text-xs font-semibold uppercase tracking-[0.35em] text-amber-600 backdrop-blur-xs dark:border-amber-300/30 dark:bg-white/5 dark:text-amber-200"
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" }}
@@ -53,7 +53,7 @@ const LoadingScreen = () => {
                     transition={{ delay: 0.35, duration: 0.7, ease: "easeOut" }}
                 >
                     Crafting a
-                    <span className="mx-2 inline-block bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 bg-clip-text text-transparent">
+                    <span className="mx-2 inline-block bg-linear-to-r/srgb from-amber-400 via-amber-500 to-amber-600 bg-clip-text text-transparent">
                         global-first
                     </span>
                     experience for you

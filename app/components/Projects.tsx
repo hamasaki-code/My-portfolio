@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PhotoIcon } from "@heroicons/react/24/outline";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type JSX } from "react";
 import { MdSportsTennis } from "react-icons/md";
 import { GiTennisCourt, GiCctvCamera } from "react-icons/gi";
 import { BsBadgeVr } from "react-icons/bs";
@@ -44,16 +44,16 @@ export default function Projects() {
       return (
         <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-2xl bg-white p-6 shadow-[0_12px_28px_-28px_rgba(0,0,0,0.45)] ring-1 ring-yellow-500/20 transition-transform duration-300 group-hover:scale-[1.01] dark:bg-white">
           <div className="relative flex items-center justify-center gap-4 text-yellow-700">
-            <span className="grid h-12 w-12 place-items-center rounded-full border border-yellow-400/40 bg-white shadow-sm">
+            <span className="grid h-12 w-12 place-items-center rounded-full border border-yellow-400/40 bg-white shadow-xs">
               <MdSportsTennis className="h-7 w-7" aria-hidden />
             </span>
-            <span className="grid h-12 w-12 place-items-center rounded-full border border-yellow-400/40 bg-white shadow-sm">
+            <span className="grid h-12 w-12 place-items-center rounded-full border border-yellow-400/40 bg-white shadow-xs">
               <GiTennisCourt className="h-8 w-8" aria-hidden />
             </span>
-            <span className="grid h-12 w-12 place-items-center rounded-full border border-yellow-400/40 bg-white shadow-sm">
+            <span className="grid h-12 w-12 place-items-center rounded-full border border-yellow-400/40 bg-white shadow-xs">
               <GiCctvCamera className="h-7 w-7" aria-hidden />
             </span>
-            <span className="grid h-12 w-12 place-items-center rounded-full border border-yellow-400/40 bg-white shadow-sm">
+            <span className="grid h-12 w-12 place-items-center rounded-full border border-yellow-400/40 bg-white shadow-xs">
               <BsBadgeVr className="h-7 w-7" aria-hidden />
             </span>
           </div>
@@ -111,7 +111,7 @@ export default function Projects() {
               className="group block translate-y-4 border-l-[6px] border-yellow-400/50 pl-6 opacity-0 transition-all duration-500 hover:border-yellow-500 dark:border-yellow-400/40"
             >
               <article className="flex flex-col gap-8 md:flex-row md:items-center">
-                <div className="md:w-64 md:flex-shrink-0">
+                <div className="md:w-64 md:shrink-0">
                   {renderProjectVisual(project)}
                 </div>
                 <div className="flex-1 space-y-4">

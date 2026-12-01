@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { JSX, ReactNode } from 'react';
 import { FaStar } from 'react-icons/fa';
 
 export type SkillLevel = 1 | 2 | 3 | 4 | 5;
@@ -39,7 +39,7 @@ export default function SkillCard({
       title={name}
       className="group flex w-full items-start gap-4 rounded-3xl border-l-4 border-yellow-400/60 bg-transparent px-5 py-4 transition-all duration-300 hover:-translate-y-1 hover:border-yellow-400 dark:border-yellow-400/40"
     >
-      <div className="mt-1 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-yellow-400/15 text-2xl text-yellow-500 transition-transform duration-300 group-hover:scale-110 dark:bg-yellow-400/10 dark:text-yellow-300">
+      <div className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-yellow-400/15 text-2xl text-yellow-500 transition-transform duration-300 group-hover:scale-110 dark:bg-yellow-400/10 dark:text-yellow-300">
         {icon}
       </div>
       <div className="flex-1 space-y-3">

@@ -21,14 +21,14 @@ declare module "yup" {
 
     export type InferType<TSchema> = TSchema extends AnySchema<infer TValue> ? TValue : never;
 
-    export type InferObjectShape<TShape extends Record<string, AnySchema<any>>> = {
+    export type InferObjectShape<TShape extends Record<string, AnySchema>> = {
         [Key in keyof TShape]: InferType<TShape[Key]>;
     };
 
-    export interface ObjectSchema<TShape extends Record<string, AnySchema<any>>>
-        extends AnySchema<InferObjectShape<TShape>> {}
+    export type ObjectSchema<TShape extends Record<string, AnySchema>> =
+        AnySchema<InferObjectShape<TShape>>;
 
-    export function object<TShape extends Record<string, AnySchema<any>>>(
+    export function object<TShape extends Record<string, AnySchema>>(
         shape: TShape
     ): ObjectSchema<TShape>;
     export function string(): StringSchema;
