@@ -20,6 +20,7 @@ describe("project detail metadata", () => {
     expect(projectList.map((project) => project.slug)).toEqual([
       "portfolio",
       "hamayan-dev",
+      "ritsu",
       "vr-sports-training",
       "bookers",
     ]);

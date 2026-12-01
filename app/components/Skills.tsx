@@ -65,7 +65,7 @@ const allCategories: Category[] = [
         name: 'TypeScript',
         icon: <SiTypescript className="h-8 w-8 text-blue-600" />,
         description: 'Static Typing',
-        level: 3,
+        level: 2,
       },
       {
         name: 'Dart',
@@ -137,7 +137,7 @@ const allCategories: Category[] = [
         name: 'UEFN',
         icon: <SiUnrealengine className="h-8 w-8 text-gray-900 dark:text-yellow-400" />,
         description: 'Fortnite Creative',
-        level: 2,
+        level: 1,
       },
       {
         name: 'MotionBuilder',

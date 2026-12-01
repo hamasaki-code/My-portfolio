@@ -34,17 +34,19 @@ export default function Career() {
                 <span className="ml-3 inline-flex items-center rounded-full bg-green-600/90 px-2.5 py-0.5 text-xs font-semibold text-white">正社員</span>
               </p>
               <p className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-gray-300 md:text-base">
-                Flutterを用いた求人検索アプリの保守開発を担当し、一機能のシステム検討及び実装、Crashlytics対応、UI改善、バグ修正、リリース作業などを経験しました。
-                現在はバックエンドエンジニアとして、Ruby on Railsを用いたペット関連サービスのプロジェクトに携わっています。
+                Flutterを使った求人検索アプリの保守開発を担当しました。機能の設計検討・実装、UI改善、Crashlyticsで検知したクラッシュへの対応、バグ修正、リリース作業を行いました。
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-gray-300 md:text-base">
+                現在はペット関連サービスで、主にRuby on Railsを使って管理画面とモバイルアプリ向けAPIを開発しています。また、クエリを実行してデータベースの内容を確認しています。
               </p>
             </article>
 
             <article className="relative pl-16">
-              <div className="absolute left-0 top-0 flex h-12 w-12 items-center justify-center rounded-full bg-yellow-400 text-black shadow-md ring-4 ring-green-400/60 dark:bg-yellow-400 dark:text-black dark:ring-green-400/40">
+              <div className="absolute left-0 top-0 flex h-12 w-12 items-center justify-center rounded-full bg-yellow-400 text-black shadow-md ring-4 ring-white/50 dark:bg-yellow-400 dark:text-black dark:ring-yellow-500/20">
                 <IoGameController className="h-5 w-5" />
               </div>
               <time className="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-700 dark:text-yellow-300">
-                2025年12月 - <span className="font-bold">現在</span>
+                2025年12月 - 2026年9月
               </time>
               <h3 className="mt-3 text-2xl font-semibold text-neutral-900 dark:text-yellow-100">ゲーム開発会社</h3>
               <p className="mt-1 text-sm font-semibold text-neutral-700 dark:text-yellow-200">
@@ -52,8 +54,8 @@ export default function Career() {
                 <span className="ml-3 inline-flex items-center rounded-full bg-blue-600/90 px-2.5 py-0.5 text-xs font-semibold text-white">副業</span>
               </p>
               <p className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-gray-300 md:text-base">
-                UEFN（Unreal Editor for Fortnite）と Verse を用いたゲーム内システム・ロジック開発を担当。
-                ゲーム進行、イベント制御、状態管理など、Fortnite 上で動作するゲーム機能の実装に取り組んでいます。
+                UEFN（Unreal Editor for Fortnite）と Verse を用いたゲーム内システム・ロジック開発を担当しました。
+                ゲーム進行、イベント制御、状態管理など、Fortnite 上で動作するゲーム機能を実装しました。
               </p>
             </article>
 
